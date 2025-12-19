@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>For Yxzanie</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #050505;
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        /* Ambient Background Blooms */
+        .bloom {
+            position: absolute;
+            width: 80vw;
+            height: 80vw;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            opacity: 0.2;
+            animation: drift 20s infinite alternate;
+        }
+        .bloom-1 { background: radial-gradient(circle, #302b63, transparent); top: -10%; left: -10%; }
+        .bloom-2 { background: radial-gradient(circle, #24243e, transparent); bottom: -10%; right: -10%; animation-delay: -5s; }
+
+        @keyframes drift {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        /* Text Stage Styling */
+        .text-stage {
+            position: absolute;
+            width: 100%;
+            padding: 0 40px;
+            font-size: 24px;
+            font-weight: 200;
+            letter-spacing: 6px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 2s cubic-bezier(0.2, 0, 0.2, 1);
+            z-index: 5;
+            text-transform: uppercase;
+        }
+
+        .active { opacity: 1; transform: translateY(0); }
+        .exit { opacity: 0; transform: translateY(-20px); }
+
+        /* Loading Bar Container */
+        .loader-container {
+            position: absolute;
+            bottom: 15%;
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            border-radius: 2px;
+            z-index: 10;
+        }
+
+        #loader-fill {
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            transition: width 0.5s ease;
+        }
+
+        /* The Final Button */
+        #start-btn {
+            margin-top: 150px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 16px 50px;
+            border-radius: 60px;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 2s ease;
+            z-index: 10;
+        }
+
+        #start-btn.show { opacity: 1; pointer-events: auto; }
+        #start-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.1); }
+
+        .fade-out-all { opacity: 0 !important; transition: opacity 2s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="bloom bloom-1"></div>
+    <div class="bloom bloom-2"></div>
+    
+    <div id="stage1" class="text-stage">Wait a moment...</div>
+    <div id="stage2" class="text-stage">I made something for you</div>
+    <div id="stage3" class="text-stage">Hello, Yxzanie</div>
+    
+    <div class="loader-container" id="loader-bar">
+        <div id="loader-fill"></div>
+    </div>
+
+    <button id="start-btn" onclick="startJourney()">Enter</button>
+
+    <script>
+        const stages = [
+            document.getElementById('stage1'),
+            document.getElementById('stage2'),
+            document.getElementById('stage3')
+        ];
+        const loader = document.getElementById('loader-fill');
+        const btn = document.getElementById('start-btn');
+
+        async function runSequence() {
+            // Initial delay
+            await wait(1000);
+            
+            // Stage 1 & Loader 30%
+            stages[0].classList.add('active');
+            loader.style.width = "30%";
+            await wait(3000);
+            stages[0].classList.replace('active', 'exit');
+
+            await wait(1000);
+
+            // Stage 2 & Loader 70%
+            stages[1].classList.add('active');
+            loader.style.width = "70%";
+            await wait(3500);
+            stages[1].classList.replace('active', 'exit');
+
+            await wait(1000);
+
+            // Stage 3 & Loader 100%
+            stages[2].classList.add('active');
+            loader.style.width = "100%";
+            await wait(1500);
+
+            // Fade out loader and show button
+            document.getElementById('loader-bar').style.opacity = "0";
+            document.getElementById('loader-bar').style.transition = "opacity 1s ease";
+            
+            await wait(1000);
+            btn.classList.add('show');
+        }
+
+        function wait(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function startJourney() {
+            document.body.classList.add('fade-out-all');
+            setTimeout(() => {
+                window.location.href = "https://yazu5.github.io/home/";
+            }, 2000);
+        }
+
+        window.onload = runSequence;
+    </script>
+</body>
+</html>
